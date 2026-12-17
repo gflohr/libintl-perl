@@ -40,7 +40,7 @@ my $bound_domain = textdomain $textdomain;
 ok defined $bound_domain;
 ok $bound_domain, $textdomain;
 
-# there is only fr_FR in the catalogs, test if there is a fallback to fr_FR
+# There is only fr_FR in the catalogs, test if there is a fallback to fr_FR.
 nl_putenv "LANGUAGE=fr";
 ok gettext "January", "January";
 
