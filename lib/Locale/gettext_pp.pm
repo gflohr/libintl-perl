@@ -490,9 +490,6 @@ sub setlocale($;$) {
 sub __selected_locales {
 	my ($locale, $category, $category_name, $locale_from_caller) = @_;
 
-if ($ENV{DEBUGME}) {
-	$DB::single = 1;
-}
 	my @locales;
 	my $cache_key;
 
