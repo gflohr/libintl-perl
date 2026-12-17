@@ -87,7 +87,8 @@ sub debug_gettext($) {
     my (undef, @locales) = 
         Locale::gettext_pp::__selected_locales($locale, 
                                                Locale::Messages::LC_MESSAGES(),
-                                               "LC_MESSAGES");
+                                               "LC_MESSAGES",
+                                               defined $locale);
 
     my @dirs = ($dir);
     my $default_dir = $Locale::gettext_pp::__gettext_pp_default_dir;
