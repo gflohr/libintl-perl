@@ -168,10 +168,10 @@ sub __get_locale() {
         $locale =~ s/:.*//s;
     } elsif (exists $ENV{LC_ALL} && length $ENV{LC_ALL}) {
         $locale = $ENV{LC_ALL};
-    } elsif (exists $ENV{LANG} && length $ENV{LANG}) {
-        $locale = $ENV{LANG};
     } elsif (exists $ENV{LC_MESSAGES} && length $ENV{LC_MESSAGES}) {
         $locale = $ENV{LC_MESSAGES};
+    } elsif (exists $ENV{LANG} && length $ENV{LANG}) {
+        $locale = $ENV{LANG};
     } else {
         $locale = 'C';
     }
@@ -242,7 +242,7 @@ Locale::gettext_xs(3pm) or Locale::gettext_pp(3pm).
 
 While both other modules use POSIX::setlocale() to determine the currently
 selected locale, this backend only checks the environment variables
-LANGUAGE, LANG, LC_ALL, LC_MESSAGES (in that order), when it tries to locate
+LANGUAGE, LC_ALL, LC_MESSAGES, LANG (in that order), when it tries to locate
 a message catalog (a .mo file).
 
 This class was introduced in libintl-perl 1.22.

@@ -68,7 +68,7 @@ ok gettext "February", "Feber";
 
 # Set LANG.
 nl_putenv "LANG=C";
-ok gettext "December", "December";
+ok gettext "December", "Dezember";
 nl_putenv "LANG=xy_XY";
 nl_putenv "LC_MESSAGES";
 ok gettext "December", "Dezember";
