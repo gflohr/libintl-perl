@@ -30,10 +30,12 @@ use base qw (Locale::RecodeData);
 
 sub _recode
 {
-	use bytes;
-
 	my $retval;
 	
+	# Encode::from_to() expects octets.  A string that has the utf-8 flag on
+	# already is UTF-8 internally, so that it is enough to switch the flag off.
+	Encode::_utf8_off ($_[1]) if $_[0]->{_from} eq 'UTF-8';
+
 	if ($_[0]->{_from} eq 'INTERNAL') {
 		$_[1] = pack "N*", @{$_[1]};
 		$retval = Encode::from_to ($_[1], 'UTF-32BE', $_[0]->{_to});
